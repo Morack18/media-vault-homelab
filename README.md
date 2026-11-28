@@ -16,6 +16,22 @@ The goal is to replace scattered subscriptions, cloud dependencies, and fragile 
 - **Dedicated local storage** for the collection
 - **Collection Matrix** and **P99 Auction**, two private Docker-hosted applications described below
 
+## Service groups
+
+The published Compose example groups services by responsibility rather than presenting them as a turnkey deployment. It intentionally omits working credentials, real addresses, hostnames, user paths, storage identifiers, and runtime data.
+
+| Group | Role | Representative services in the example |
+| --- | --- | --- |
+| Media delivery | Streams and schedules local media | Jellyfin, ErsatzTV, Audiobookshelf, Kavita |
+| Discovery and requests | Manages discovery and media requests | Jellyseerr, Sonarr, Radarr, Lidarr, Prowlarr |
+| Acquisition workflow | Isolates selected download and acquisition workloads behind a VPN network boundary | Gluetun, qBittorrent, slskd, Soularr, YouTube helpers |
+| Library processing | Organizes, tags, reviews, and manages specialized media workflows | Picard, Beets, Cliparr, Mealie |
+| Personal data services | Hosts private photo, document, file-sync, and password-management services | Immich, Papra, Seafile, Vaultwarden |
+| Operations and observability | Provides a landing page, health checks, and optional local recording tooling | Homepage, OBS Studio, recording watcher |
+| Custom applications | Hosts private collection and game-workflow tools | Collection Matrix, P99 Auction |
+
+Service names are included only because they are already present in the sanitized Compose example. The table does not describe real hostnames, deployment paths, accounts, libraries, network addresses, or service URLs.
+
 ## Featured projects
 
 ### Collection Matrix
